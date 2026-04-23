@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    
+    <!-- PWA -->
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#5D4037">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext x='50' y='70' font-size='60' text-anchor='middle'%3E🕊️%3C/text%3E%3C/svg%3E">
+    
+    <title>🕊️ Голубиная почта</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Philosopher&family=Bad+Script&display=swap" rel="stylesheet">
+</head>
+<body>
+    <canvas id="backgroundCanvas"></canvas>
+    
+    <div class="app-container">
+        <!-- ЭКРАН ВХОДА -->
+        <div class="screen login-screen active" id="loginScreen">
+            <div class="login-card">
+                <div class="pigeon-logo">🕊️</div>
+                <h1 class="app-title">Голубиная почта</h1>
+                <p class="app-subtitle">письма летят сквозь облака</p>
+                
+                <div class="tabs" id="authTabs">
+                    <button class="tab-btn active" data-tab="login">Вход</button>
+                    <button class="tab-btn" data-tab="register">Регистрация</button>
+                </div>
+                
+                <form id="loginForm" class="auth-form active">
+                    <div class="input-group">
+                        <input type="email" id="loginEmail" placeholder="Email" value="test@mail.com" required>
+                    </div>
+                    <div class="input-group">
+                        <input type="password" id="loginPassword" placeholder="Пароль" value="123456" required>
+                    </div>
+                    <button type="submit" class="primary-btn">Войти</button>
+                </form>
+                
+                <form id="registerForm" class="auth-form">
+                    <div class="input-group">
+                        <input type="text" id="registerName" placeholder="Имя" required>
+                    </div>
+                    <div class="input-group">
+                        <input type="email" id="registerEmail" placeholder="Email" required>
+                    </div>
+                    <div class="input-group">
+                        <input type="password" id="registerPassword" placeholder="Пароль" required>
+                    </div>
+                    <button type="submit" class="primary-btn">Зарегистрироваться</button>
+                </form>
+                
+                <div class="error-message" id="authError"></div>
+                <p class="test-hint">🎮 test@mail.com / 123456</p>
+            </div>
+        </div>
+        
+        <!-- ГЛАВНЫЙ ЭКРАН -->
+        <div class="screen main-screen" id="mainScreen">
+            <header class="app-header">
+                <h2>🕊️ Голубиная почта</h2>
+                <button class="icon-btn" id="logoutHeaderBtn">🚪</button>
+            </header>
+            
+            <div class="search-bar">
+                <input type="text" id="searchInput" placeholder="🔍 Поиск...">
+            </div>
+            
+            <div class="content-area">
+                <div class="chat-list active" id="chatsList"></div>
+                <div class="chat-list" id="contactsList"></div>
+            </div>
+            
+            <nav class="bottom-nav">
+                <button class="nav-btn active" data-nav="chats">💬 Чаты</button>
+                <button class="nav-btn" data-nav="contacts">🕊️ Голубятня</button>
+                <button class="nav-btn" data-nav="profile">👤 Профиль</button>
+            </nav>
+        </div>
+        
+        <!-- ЭКРАН ЧАТА -->
+        <div class="screen chat-screen" id="chatScreen">
+            <header class="chat-header">
+                <button class="icon-btn" id="backFromChatBtn">←</button>
+                <div class="chat-header-info">
+                    <span class="chat-avatar" id="chatAvatar">🕊️</span>
+                    <div class="chat-title">
+                        <h3 id="chatName">Чат</h3>
+                        <span class="online-status" id="chatStatus"></span>
+                    </div>
+                </div>
+                <button class="icon-btn" id="clearChatBtn">🗑️</button>
+            </header>
+            
+            <div class="messages-container">
+                <div class="messages-list" id="messagesList"></div>
+            </div>
+            
+            <div class="message-composer">
+                <button class="icon-btn" id="attachBtn">📎</button>
+                <input type="text" id="chatInput" placeholder="Напиши письмо...">
+                <button class="send-btn" id="sendMessageBtn">🕊️</button>
+                <input type="file" id="fileInput" accept="image/*" style="display: none;">
+            </div>
+        </div>
+        
+        <!-- ЭКРАН ПРОФИЛЯ -->
+        <div class="screen profile-screen" id="profileScreen">
+            <header class="app-header">
+                <button class="icon-btn" id="backFromProfileBtn">←</button>
+                <h2>Профиль</h2>
+                <button class="icon-btn" id="logoutProfileBtn">🚪</button>
+            </header>
+            
+            <div class="profile-content">
+                <div class="avatar-section">
+                    <div class="profile-avatar" id="profileAvatar">🕊️</div>
+                    <div class="avatar-emoji-picker">
+                        <span class="emoji-option">🕊️</span>
+                        <span class="emoji-option">🐦</span>
+                        <span class="emoji-option">🦅</span>
+                        <span class="emoji-option">🦉</span>
+                        <span class="emoji-option">🦆</span>
+                        <span class="emoji-option">🦜</span>
+                    </div>
+                </div>
+                
+                <div class="profile-form">
+                    <div class="input-group">
+                        <input type="text" id="profileName" placeholder="Имя">
+                    </div>
+                    <div class="input-group">
+                        <input type="email" id="profileEmail" placeholder="Email" disabled>
+                    </div>
+                    <button class="primary-btn" id="saveProfileBtn">Сохранить</button>
+                    <button class="danger-btn" id="logoutBtn">Выйти</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="script.js"></script>
+</body>
+</html>
